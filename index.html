@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relasyon at Polygamy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-bottom: 40px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        th, td {
+            padding: 20px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        th {
+            background: rgba(255, 255, 255, 0.05);
+            font-weight: bold;
+            position: sticky;
+            top: 0;
+        }
+
+        tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .clickable-cell {
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .clickable-cell:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .image-display {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .image-display img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 8px;
+            transition: filter 2s ease;
+        }
+
+        .text-overlay {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 10px;
+            border-radius: 5px;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .glow-effect {
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 10px rgba(255, 255, 255, 0.5); }
+            to { box-shadow: 0 0 20px rgba(255, 255, 255, 0.8), 0 0 30px rgba(255, 255, 255, 0.6); }
+        }
+
+        .color-transition {
+            animation: colorShift 2s infinite;
+        }
+
+        @keyframes colorShift {
+            0% { color: #ff6b6b; }
+            25% { color: #4ecdc4; }
+            50% { color: #45b7d8; }
+            75% { color: #f9ca24; }
+            100% { color: #ff6b6b; }
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        .voice-status {
+            font-size: 0.9em;
+            color: #ccc;
+            margin-top: 5px;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            table {
+                font-size: 0.9em;
+            }
+            
+            th, td {
+                padding: 15px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Relasyon at Polygamy</h1>
+        
+        <div class="table-container">
+            <table id="relationshipTable">
+                <thead>
+                    <tr>
+                        <th>Paksa</th>
+                        <th>Detalye</th>
+                        <th>Epekto</th>
+                        <th>Aksyon</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="status-indicator" style="background: #ff6b6b;"></span>Pain from Monogamy</td>
+                        <td class="clickable-cell" data-type="pain">
+                            <div class="content">Nasaktan ako ng lubos sa 9 taong puso't damdamin mula sa mga unang pag-ibig at ikalawang pag-ibig na hindi nagtagumpay sa tradisyonal na monogamy.</div>
+                            <div class="image-display">
+                                <img src="https://picsum.photos/seed/pain1/400/300.jpg" alt="Painful Relationship">
+                                <div class="text-overlay">Ang sakit ng pagkawala ng tiwala...</div>
+                            </div>
+                        </td>
+                        <td class="clickable-cell" data-type="effect-pain">
+                            <div class="content">Trauma at pagkabigo sa tradisyonal na setup</div>
+                            <div class="image-display">
+                                <img src="https://picsum.photos/seed/trust1/400/300.jpg" alt="Trust Issues">
+                                <div class="text-overlay">Walang tiwala sa monogamy...</div>
+                            </div>
+                        </td>
+                        <td class="clickable-cell" data-type="action-pain">
+                            <div class="content">Pag-reject ng monogamy</div>
+                            <div class="image-display">
+                                <img src="https://picsum.photos/seed/rejection1/400/300.jpg" alt="Rejecting Monogamy">
+                                <div class="text-overlay">Hindi na gagawa uli...</div>
+                            </div>
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td><span class="status-indicator" style="background: #4ecdc4;"></span>Rejection of Monogamy</td>
+                        <td class="clickable-cell" data-type="rejection">
+                            <div class="content">Hindi na gusto ko manatiling monogamous dahil sa mabilis na pag-move on ng mga ex-partner ko at sakit ng pagkawala ng tiwala.</div>
+                            <div class="image-display">
+                                <img src="https://picsum.photos/seed/movingon1/400/300.jpg" alt="Moving On">
+                                <div class="text-overlay">Mabilis silang lumipat...</div>
+                            </div>
+                        </td>
+                        <td class="clickable-cell" data-type="effect-rejection">
+                            <div class="content">Pagpapahalaga sa sarili at pagtutol sa "50/50" na porsyento</div>
+                            <div class="image-display">
+                                <img src="https://picsum.photos/seed/selflove1/400/300.jpg" alt="Self Love">
+                                <div class="text-overlay">Mahalin mo sarili mo...</div>
+                            </div>
+                        </td>
+                        <td class="clickable-cell" data-type="action-rejection">
+                            <div class="content">Paghanap ng alternatibo</div>
+                            <div class="image-display">
+                                <img src="https://picsum.photos/seed/alternative1/400/300.jpg" alt="Alternative Relationships">
+                                <div class="text-overlay">Bago na ang panahon...</div>
+                            </div>
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td><span class="status-indicator" style="background: #45b7d8;"></span>Polygamy as Solution</td>
+                        <td class="clickable-cell" data-type="solution">
+                            <div class="content">Gusto ko ang polygamy bilang alternatibo: magkaroon ng maraming kasintahan na tapat at tunay.</div>
+                            <div class="image-display">
+                                <img src="https://picsum.photos/seed/polygamy1/400/300.jpg" alt="Polygamy Solution">
+                                <div class="text-overlay">Green flag kumpara sa red flags...</div>
+                            </div>
+                        </td>
+                        <td class="clickable-cell" data-type="effect-solution">
+                            <div class="content">Mas malaking oportunidad para sa pagmamahal at pag-unawa</div>
+                            <div class="image-display">
+                                <img src="https://picsum.photos/seed/opportunity1/400/300.jpg" alt="Opportunities">
+                                <div class="text-overlay">Libreng pagmamahal...</div>
+                            </div>
+                        </td>
+                        <td class="clickable-cell" data-type="action-solution">
+                            <div class="content">Pagbuo ng bagong sistema ng relasyon</div>
+                            <div class="image-display">
+                                <img src="https://picsum.photos/seed/system1/400/300.jpg" alt="New System">
+                                <div class="text-overlay">Bagong paraan ng pag-iibigan...</div>
+                            </div>
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td><span class="status-indicator" style="background: #f9ca24;"></span>Emotional Outburst & Logic Mix</td>
+                        <td class="clickable-cell" data-type="outburst">
+                            <div class="content">Galit at pagkabigo: "putangina," "wasak si puso." Ginamit ko ang matematika para ipakita ang kawalan ng oras sa tradisyonal na setup (e.g., "100 girlfriends / 24 hours = 14.4 mins bawat isa").</div>
+                            <div class="image-display">
+                                <img src="https://picsum.photos/seed/emotion1/400/300.jpg" alt="Emotional Outburst">
+                                <div class="text-overlay">Ang matematika ng sakit...</div>
+                            </div>
+                        </td>
+                        <td class="clickable-cell" data-type="effect-outburst">
+                            <div class="content">Pagiging expressive at paggamit ng logic para ilarawan ang emosyon</div>
+                            <div class="image-display">
+                                <img src="https://picsum.photos/seed/logic1/400/300.jpg" alt="Logic and Emotion">
+                                <div class="text-overlay">Dalawang mundo sa isang tao...</div>
+                            </div>
+                        </td>
+                        <td class="clickable-cell" data-type="action-outburst">
+                            <div class="content">Paglalantad ng tunay na nararamdaman</div>
+                            <div class="image-display">
+                                <img src="https://picsum.photos/seed/exposure1/400/300.jpg" alt="Exposing Feelings">
+                                <div class="text-overlay">Hindi na titigil ang pag-emo...</div>
+                            </div>
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td><span class="status-indicator" style="background: #ff6b6b;"></span>Desire for Revenge/Control</td>
+                        <td class="clickable-cell" data-type="revenge">
+                            <div class="content">Nais ko: iwanan ang mga ex-partner na may third-party, magkaroon ng "libo-libong jowas" para sa akin, at ipakita sa mga ex na mas masaya ako sa polygamy kaysa sa tradisyonal na relasyon.</div>
+                            <div class="image-display">
+                                <img src="https://picsum.photos/seed/revenge1/400/300.jpg" alt="Revenge">
+                                <div class="text-overlay">Gusto kong magbalik loob...</div>
+                            </div>
+                        </td>
+                        <td class="clickable-cell" data-type="effect-revenge">
+                            <div class="content">Pagkilos na batay sa galit at paghihirap</div>
+                            <div class="image-display">
+                                <img src="https://picsum.photos/seed/suffering1/400/300.jpg" alt="Suffering">
+                                <div class="text-overlay">Hindi na makakatuwa...</div>
+                            </div>
+                        </td>
+                        <td class="clickable-cell" data-type="action-revenge">
+                            <div class="content">Pagbabago ng perspektiba at pag-unlad</div>
+                            <div class="image-display">
+                                <img src="https://picsum.photos/seed/growth1/400/300.jpg" alt="Personal Growth">
+                                <div class="text-overlay">Lalong lumalaki ang pag-iisip...</div>
+                            </div>
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td><span class="status-indicator" style="background: #4ecdc4;"></span>Confusion & Identity Issues</td>
+                        <td class="clickable-cell" data-type="confusion">
+                            <div class="content">Nababahala ako sa kung sino ako sa buhay ng mga ex (e.g., "sino ba ex ama ni kabit ni ex girl?") at pagkalito sa konsepto ng pamilya (e.g., "di ko na mahal si anak kasi sinabi niya na ex ka").</div>
+                            <div class="image-display">
+                                <img src="https://picsum.photos/seed/confusion1/400/300.jpg" alt="Identity Confusion">
+                                <div class="text-overlay">Saan ako naroroon?</div>
+                            </div>
+                        </td>
+                        <td class="clickable-cell" data-type="effect-confusion">
+                            <div class="content">Pangangailangan ng klaridad at pag-unawa sa sarili</div>
+                            <div class="image-display">
+                                <img src="https://picsum.photos/seed/clarity1/400/300.jpg" alt="Clarity">
+                                <div class="text-overlay">Kailangan ng liwanag...</div>
+                            </div>
+                        </td>
+                        <td class="clickable-cell" data-type="action-confusion">
+                            <div class="content">Pag-aaral at pag-unawa sa sarili</div>
+                            <div class="image-display">
+                                <img src="https://picsum.photos/seed/selfawareness1/400/300.jpg" alt="Self Awareness">
+                                <div class="text-overlay">Tunay na pagmamahal sa sarili...</div>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="voice-status" id="voiceStatus">AI Voice Status: Ready</div>
+    </div>
+
+    <script>
+        // Initialize speech synthesis
+        const synth = window.speechSynthesis;
+        let currentUtterance = null;
+
+        // Content for AI voices
+        const voiceContents = {
+            pain: "Nasaktan ako ng lubos sa 9 taong puso't damdamin mula sa mga unang pag-ibig at ikalawang pag-ibig na hindi nagtagumpay sa tradisyonal na monogamy.",
+            effect_pain: "Trauma at pagkabigo sa tradisyonal na setup",
+            action_pain: "Pag-reject ng monogamy",
+            rejection: "Hindi na gusto ko manatiling monogamous dahil sa mabilis na pag-move on ng mga ex-partner ko at sakit ng pagkawala ng tiwala.",
+            effect_rejection: "Pagpapahalaga sa sarili at pagtutol sa \"50/50\" na porsyento",
+            action_rejection: "Paghanap ng alternatibo",
+            solution: "Gusto ko ang polygamy bilang alternatibo: magkaroon ng maraming kasintahan na tapat at tunay.",
+            effect_solution: "Mas malaking oportunidad para sa pagmamahal at pag-unawa",
+            action_solution: "Pagbuo ng bagong sistema ng relasyon",
+            outburst: "Galit at pagkabigo: \"putangina,\" \"wasak si puso.\" Ginamit ko ang matematika para ipakita ang kawalan ng oras sa tradisyonal na setup (e.g., \"100 girlfriends / 24 hours = 14.4 mins bawat isa\").",
+            effect_outburst: "Pagiging expressive at paggamit ng logic para ilarawan ang emosyon",
+            action_outburst: "Paglalantad ng tunay na nararamdaman",
+            revenge: "Nais ko: iwanan ang mga ex-partner na may third-party, magkaroon ng \"libo-libong jowas\" para sa akin, at ipakita sa mga ex na mas masaya ako sa polygamy kaysa sa tradisyonal na relasyon.",
+            effect_revenge: "Pagkilos na batay sa galit at paghihirap",
+            action_revenge: "Pagbabago ng perspektiba at pag-unlad",
+            confusion: "Nababahala ako sa kung sino ako sa buhay ng mga ex (e.g., \"sino ba ex ama ni kabit ni ex girl?\") at pagkalito sa konsepto ng pamilya (e.g., \"di ko na mahal si anak kasi sinabi niya na ex ka\").",
+            effect_confusion: "Pangangailangan ng klaridad at pag-unawa sa sarili",
+            action_confusion: "Pag-aaral at pag-unawa sa sarili"
+        };
+
+        // Add click handlers to all clickable cells
+        document.querySelectorAll('.clickable-cell').forEach(cell => {
+            cell.addEventListener('click', function() {
+                const type = this.getAttribute('data-type');
+                
+                // Show/hide image
+                const imageDisplay = this.querySelector('.image-display');
+                if (imageDisplay.style.display === 'flex') {
+                    imageDisplay.style.display = 'none';
+                } else {
+                    imageDisplay.style.display = 'flex';
+                    
+                    // Apply hue saturation effect
+                    const img = imageDisplay.querySelector('img');
+                    setTimeout(() => {
+                        img.style.filter = 'hue-rotate(180deg) saturate(200%)';
+                        setTimeout(() => {
+                            img.style.filter = 'hue-rotate(360deg) saturate(100%)';
+                        }, 2000);
+                    }, 100);
+                }
+                
+                // Change text color repeatedly
+                this.classList.add('color-transition');
+                setTimeout(() => {
+                    this.classList.remove('color-transition');
+                }, 8000);
+                
+                // Add glow effect
+                this.classList.add('glow-effect');
+                setTimeout(() => {
+                    this.classList.remove('glow-effect');
+                }, 5000);
+                
+                // Speak the content
+                speakContent(type);
+            });
+        });
+
+        function speakContent(type) {
+            if (currentUtterance && synth.speaking) {
+                synth.cancel();
+            }
+            
+            const utterance = new SpeechSynthesisUtterance(voiceContents[type]);
+            utterance.lang = 'tl-PH'; // Tagalog language
+            utterance.rate = 0.9;
+            utterance.pitch = 1;
+            
+            currentUtterance = utterance;
+            
+            utterance.onstart = () => {
+                document.getElementById('voiceStatus').textContent = `AI Voice Status: Speaking - ${type}`;
+            };
+            
+            utterance.onend = () => {
+                document.getElementById('voiceStatus').textContent = 'AI Voice Status: Ready';
+            };
+            
+            utterance.onerror = () => {
+                document.getElementById('voiceStatus').textContent = 'AI Voice Status: Error occurred';
+            };
+            
+            synth.speak(utterance);
+        }
+
+        // Initialize table with some default styling
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add some initial animation to the table
+            const table = document.getElementById('relationshipTable');
+            table.style.opacity = '0';
+            table.style.transform = 'translateY(20px)';
+            
+            setTimeout(() => {
+                table.style.transition = 'all 0.8s ease';
+                table.style.opacity = '1';
+                table.style.transform = 'translateY(0)';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
